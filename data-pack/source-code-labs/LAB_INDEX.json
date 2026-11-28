@@ -1,0 +1,79 @@
+{
+  "title": "NEXUS source scanning lab set",
+  "version": "1.0",
+  "notice": "Synthetic vulnerable snippets for testing static pattern rules. Do not deploy these examples.",
+  "labs": [
+    {
+      "id": "LAB-001",
+      "topic": "hardcoded-secret",
+      "language": "python",
+      "file": "lab-001-hardcoded-secret.py"
+    },
+    {
+      "id": "LAB-002",
+      "topic": "sql-concatenation",
+      "language": "python",
+      "file": "lab-002-sql-concatenation.py"
+    },
+    {
+      "id": "LAB-003",
+      "topic": "dynamic-eval",
+      "language": "python",
+      "file": "lab-003-dynamic-eval.py"
+    },
+    {
+      "id": "LAB-004",
+      "topic": "unsafe-pickle",
+      "language": "python",
+      "file": "lab-004-unsafe-pickle.py"
+    },
+    {
+      "id": "LAB-005",
+      "topic": "unsafe-yaml",
+      "language": "python",
+      "file": "lab-005-unsafe-yaml.py"
+    },
+    {
+      "id": "LAB-006",
+      "topic": "shell-true",
+      "language": "python",
+      "file": "lab-006-shell-true.py"
+    },
+    {
+      "id": "LAB-007",
+      "topic": "os-system",
+      "language": "python",
+      "file": "lab-007-os-system.py"
+    },
+    {
+      "id": "LAB-008",
+      "topic": "weak-hash",
+      "language": "python",
+      "file": "lab-008-weak-hash.py"
+    },
+    {
+      "id": "LAB-009",
+      "topic": "tls-verification-disabled",
+      "language": "python",
+      "file": "lab-009-tls-verification-disabled.py"
+    },
+    {
+      "id": "LAB-010",
+      "topic": "debug-enabled",
+      "language": "python",
+      "file": "lab-010-debug-enabled.py"
+    },
+    {
+      "id": "LAB-011",
+      "topic": "unsafe-html-sink",
+      "language": "javascript",
+      "file": "lab-011-unsafe-html-sink.js"
+    },
+    {
+      "id": "LAB-012",
+      "topic": "wildcard-cors",
+      "language": "javascript",
+      "file": "lab-012-wildcard-cors.js"
+    }
+  ]
+}

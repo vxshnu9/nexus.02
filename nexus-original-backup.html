@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>NEXUS — Application Security Platform</title><meta name="color-scheme" content="dark light">
+<style>
+:root{color-scheme:dark;--bg:#05070d;--p:#0b1220;--l:#16223a;--b:#2f81ff;--c:#22d3ee;--t:#e6edf7;--m:#94a3c0;--cr:#ef4444;--hi:#f97316;--me:#eab308;--lo:#22c55e;--in:#64748b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f3f6fb;--p:#fff;--l:#d6dfef;--t:#0b1220;--m:#51607d;--c:#0e7490}}
+:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:14px/1.55 Inter,system-ui,Segoe UI,sans-serif}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--p);border-right:1px solid var(--l);padding:16px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+.brand{font-weight:800;letter-spacing:.18em;padding:4px 8px 14px;display:flex;gap:8px;align-items:center}.brand i{width:12px;height:12px;border-radius:3px;background:var(--b)}
+nav a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;color:var(--m);text-decoration:none;transition:background .15s,color .15s}
+nav a:hover{background:rgba(47,129,255,.1);color:var(--t)}nav a.on{background:rgba(47,129,255,.18);color:var(--t);box-shadow:inset 2px 0 var(--b)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.st{margin-top:auto;border-top:1px solid var(--l);padding-top:10px;font-size:12px;color:var(--m)}.st div{display:flex;justify-content:space-between}.ok{color:var(--lo)}.no{color:var(--m)}
+main{padding:28px 36px;max-width:1240px;min-width:0}h1{margin:0;font-size:24px}h2{font-size:15px;margin:0 0 10px}.sub{color:var(--m);margin:2px 0 20px}
+.g{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:16px;min-width:0}
+.btn{background:var(--b);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:600 13px inherit;cursor:pointer;transition:filter .15s}.btn:hover{filter:brightness(1.12)}
+.btn.pri{box-shadow:0 0 16px rgba(47,129,255,.45)}.btn.sec{background:transparent;border:1px solid var(--l);color:var(--t)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{font:700 11px 'JetBrains Mono',ui-monospace,monospace;padding:2px 8px;border-radius:99px;color:#fff;text-transform:uppercase}
+.critical{background:var(--cr)}.high{background:var(--hi)}.medium{background:var(--me);color:#111}.low{background:var(--lo);color:#052e12}.info{background:var(--in)}
+.demo{font:700 10px 'JetBrains Mono',monospace;border:1px solid var(--c);color:var(--c);padding:1px 7px;border-radius:99px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--l);vertical-align:top}th{color:var(--m);font-weight:600;font-size:12px}
+tr.row{cursor:pointer}tr.row:hover td{background:rgba(47,129,255,.07)}.mono,code,pre{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:12px}
+.wrap{overflow-x:auto}.mute{color:var(--m)}.big{font-size:30px;font-weight:800}.bar{height:8px;border-radius:4px;background:var(--b)}
+.code{background:var(--bg);border:1px solid var(--l);border-radius:8px;max-height:420px;overflow:auto}.code div{display:flex;white-space:pre}.code b{width:42px;flex:none;text-align:right;padding-right:10px;color:var(--m);font-weight:400;user-select:none}
+.code .hl{background:rgba(239,68,68,.2);box-shadow:inset 3px 0 var(--cr)}.diff .a{color:var(--cr)}.diff .d{color:var(--lo)}.diff div{white-space:pre-wrap}
+.warn{border:1px solid var(--me);border-radius:10px;padding:10px 14px;margin-bottom:14px}.empty{text-align:center;padding:40px 16px;color:var(--m)}
+select,input{background:var(--bg);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:7px 10px;font:inherit}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;z-index:9}#toast div{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:10px 14px;max-width:340px}
+#step{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:9;display:none;gap:6px;background:var(--p);border:1px solid var(--b);border-radius:99px;padding:6px 12px}#step span{font-size:12px;color:var(--m)}#step .on{color:var(--c);font-weight:700}
+details summary{cursor:pointer;color:var(--c)}a{color:var(--c)}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;max-height:none;flex-direction:row;flex-wrap:wrap}nav{display:flex;flex-wrap:wrap}.st{display:none}main{padding:18px}.g2,.g3,.g5{grid-template-columns:1fr}}
+@media print{aside,#step,#toast,.noprint{display:none!important}.app{display:block}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}:root{--t:#000;--m:#444;--p:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="app"><aside><div class="brand"><i></i>NEXUS</div><nav id="nav"></nav>
+<div class="st"><div><span>Engine (in-browser)</span><span class="ok">✓</span></div><div><span>Ollama</span><span class="no">✗ n/a here</span></div><div><span>Semgrep</span><span class="no">✗</span></div><div><span>OSV</span><span class="no">✗ offline</span></div><div><span>Npcap</span><span class="no">✗</span></div></div></aside>
+<main id="v"></main></div><div id="step"></div><div id="toast" aria-live="polite"></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FILES0={
+'README.md':'# VulnShop-DEMO\nINTENTIONALLY INSECURE — DEMO ONLY. Never executed.\n',
+'app.py':`import os, pickle, yaml, hashlib, random, subprocess, tempfile, requests
+from flask import Flask, request
+app = Flask(__name__)
+SECRET_KEY = "sup3rs3cretkey123"
+AWS_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE"
+
+@app.route("/user")
+def user():
+    q = "SELECT * FROM users WHERE id=" + request.args["id"]
+    return db.execute(q)
+
+@app.route("/calc")
+def calc():
+    return str(eval(request.args["expr"]))
+
+@app.route("/load", methods=["POST"])
+def load():
+    obj = pickle.loads(request.data)
+    cfg = yaml.load(request.data)
+    return "ok"
+
+@app.route("/run")
+def run():
+    cmd = request.args["c"]
+    subprocess.run(cmd, shell=True)
+    os.system("ping " + request.args["host"])
+    return "done"
+
+@app.route("/misc")
+def misc():
+    h = hashlib.md5(request.args["pw"].encode()).hexdigest()
+    token = random.randint(100000, 999999)
+    r = requests.get(request.args["u"], verify=False)
+    f = open(os.path.join("uploads", request.args["f"]))
+    tmp = tempfile.mktemp()
+    os.chmod("/tmp/x", 0o777)
+    resp = app.make_response("ok")
+    resp.headers["Access-Control-Allow-Origin"] = "*"
+    return resp
+
+if __name__ == "__main__":
+    app.run(debug=True)
+`,
+'config.py':'import os\nDEBUG = True\nPORT = 5000\n',
+'static/app.js':'const apiKey = "sk_live_FAKE0000demo1111key";\nconst el = document.getElementById("out");\nel.innerHTML = location.hash.slice(1);\ndocument.write(new URLSearchParams(location.search).get("msg"));\nfetch("/api/items").then(r => r.json());\n',
+'safe.py':`import hashlib, os, secrets, yaml, subprocess
+SECRET_KEY = os.environ["SECRET_KEY"]
+def ok(db, uid, raw):
+    db.execute("SELECT * FROM users WHERE id=?", (uid,))
+    cfg = yaml.safe_load(raw)
+    h = hashlib.sha256(raw).hexdigest()
+    t = secrets.token_hex(16)
+    subprocess.run(["ls", "-l"], check=True)
+`,
+'requirements.txt':'Flask==0.12.2\nrequests==2.19.1\nPyYAML==3.13\nJinja2==2.10\n',
+'package.json':'{"name":"vulnshop","dependencies":{"lodash":"4.17.4","express":"4.16.0","minimist":"1.2.0"}}\n'};
+const GT={'app.py|hardcoded-secret':2,'app.py|sql-concat':1,'app.py|eval-exec':1,'app.py|unsafe-deser':2,'app.py|shell-true':1,'app.py|os-system':1,'app.py|weak-hash':1,'app.py|insecure-random':1,'app.py|verify-false':1,'app.py|path-traversal':1,'app.py|mktemp':1,'app.py|file-perms':1,'app.py|cors-star':1,'app.py|debug-true':1,'config.py|debug-true':1,'static/app.js|xss':2,'static/app.js|hardcoded-secret':1};
+const R=[
+{id:'hardcoded-secret',t:'Hardcoded secret or key',cwe:'CWE-798',sev:'high',conf:'medium',E:1,I:1,lang:'*',re:/((password|passwd|secret|api_?key|token)\w*\s*=\s*["'][^"']{6,}["'])|AKIA[0-9A-Z]{16}/i,d:'A credential is written directly in source code.',a:'Anyone with repository access (or a leaked copy) can reuse the credential against the real service.',f:'Move the value to an environment variable or secret manager and rotate the exposed credential.',fx:(l,js)=>l.replace(/=\s*["'][^"']+["']/,js?'= process.env.'+(l.match(/(\w+)\s*=/)||[,'SECRET'])[1].toUpperCase():'= os.environ["'+(l.match(/(\w+)\s*=/)||[,'SECRET'])[1]+'"]')},
+{id:'sql-concat',t:'SQL built by string concatenation',cwe:'CWE-89',sev:'critical',conf:'medium',E:1,I:1,lang:'py',re:/(["'](SELECT|INSERT|UPDATE|DELETE)\b[^"']*["']\s*\+)|(\.execute\(\s*f["'])/i,d:'A SQL statement includes request data through string concatenation.',a:'An attacker supplies SQL syntax in the parameter to read or change database contents.',f:'Use parameterised queries (placeholders plus a values tuple).'},
+{id:'eval-exec',t:'eval/exec on dynamic input',cwe:'CWE-95',sev:'critical',conf:'high',E:1,I:1,lang:'py',re:/\b(eval|exec)\(/,d:'Dynamic code evaluation is applied to a value that may be user controlled.',a:'An attacker sends a crafted expression that runs arbitrary code on the server.',f:'Remove eval/exec; parse input with ast.literal_eval or an explicit allow-list.'},
+{id:'unsafe-deser',t:'Unsafe deserialization',cwe:'CWE-502',sev:'critical',conf:'high',E:1,I:1,lang:'py',re:/pickle\.loads?\(|yaml\.load\(|marshal\.loads?\(/,d:'Untrusted bytes are deserialized with a loader that can build arbitrary objects.',a:'A crafted payload executes code during deserialization.',f:'Use yaml.safe_load or a data-only format such as JSON.',fx:l=>l.replace('yaml.load(','yaml.safe_load(')},
+{id:'shell-true',t:'subprocess with shell=True',cwe:'CWE-78',sev:'high',conf:'medium',E:.7,I:1,lang:'py',re:/shell\s*=\s*True/,d:'A command is executed through the shell.',a:'Shell metacharacters in input chain extra commands.',f:'Pass an argument list and drop shell=True.',fx:l=>l.replace(/(\w+),\s*shell\s*=\s*True/,'$1.split()')},
+{id:'os-system',t:'os.system call',cwe:'CWE-78',sev:'high',conf:'medium',E:.7,I:1,lang:'py',re:/os\.system\(/,d:'A shell command string is built and executed.',a:'Injected separators run attacker commands.',f:'Use subprocess.run with an argument list.'},
+{id:'weak-hash',t:'Weak hash (MD5/SHA-1)',cwe:'CWE-328',sev:'medium',conf:'high',E:.4,I:.7,lang:'py',re:/hashlib\.(md5|sha1)\(/,d:'A broken hash function is used.',a:'Collisions or fast brute force defeat integrity or password protection.',f:'Use SHA-256 (or bcrypt/argon2 for passwords).',fx:l=>l.replace(/hashlib\.(md5|sha1)\(/,'hashlib.sha256(')},
+{id:'insecure-random',t:'random module used for a secret',cwe:'CWE-338',sev:'medium',conf:'medium',E:.7,I:.7,lang:'py',re:/(token|secret|password|key)[^\n]*\brandom\.\w+\(/i,d:'A predictable generator produces a security value.',a:'An attacker predicts the next token.',f:'Use the secrets module.'},
+{id:'verify-false',t:'TLS verification disabled',cwe:'CWE-295',sev:'high',conf:'high',E:.7,I:.7,lang:'py',re:/verify\s*=\s*False/,d:'Certificate checks are turned off for an outbound request.',a:'A network attacker intercepts or alters the traffic.',f:'Remove verify=False.',fx:l=>l.replace(/,\s*verify\s*=\s*False/,'')},
+{id:'debug-true',t:'Debug mode enabled',cwe:'CWE-489',sev:'medium',conf:'high',E:1,I:.7,lang:'py',re:/\bdebug\s*=\s*True/i,d:'Debug mode is hardcoded on.',a:'The debugger or verbose errors leak internals and can allow code execution.',f:'Drive debug from an environment variable defaulting to off.',fx:l=>l.replace(/(debug)\s*=\s*True/i,'$1=os.environ.get("DEBUG") == "1"').replace(/(DEBUG)=/,'$1 = ')},
+{id:'xss',t:'Unsafe HTML sink (XSS)',cwe:'CWE-79',sev:'high',conf:'medium',E:1,I:.7,lang:'js',re:/innerHTML|dangerouslySetInnerHTML|document\.write\(/,d:'Data is written into the page as HTML.',a:'A crafted link injects script that runs in the victim session.',f:'Use textContent or sanitise with an allow-list.'},
+{id:'cors-star',t:'CORS allows any origin',cwe:'CWE-942',sev:'medium',conf:'high',E:1,I:.7,lang:'py',re:/Allow-Origin["']\]?\s*=\s*["']\*["']/,d:'Responses allow every origin.',a:'A malicious site reads responses on behalf of a logged-in user.',f:'Allow-list specific origins.'},
+{id:'path-traversal',t:'Path built from request input',cwe:'CWE-22',sev:'high',conf:'medium',E:1,I:.7,lang:'py',re:/open\(.*request\./,d:'A file path includes unsanitised request data.',a:'"../" sequences read files outside the uploads folder.',f:'Resolve the path and verify it stays inside the base directory.'},
+{id:'mktemp',t:'Insecure tempfile.mktemp',cwe:'CWE-377',sev:'low',conf:'high',E:.4,I:.5,lang:'py',re:/tempfile\.mktemp\(/,d:'mktemp returns a name without creating the file.',a:'A local attacker pre-creates the path (race).',f:'Use tempfile.mkstemp or NamedTemporaryFile.',fx:l=>l.replace('mktemp(','mkstemp(')},
+{id:'file-perms',t:'World-writable permissions',cwe:'CWE-732',sev:'medium',conf:'high',E:.4,I:.5,lang:'py',re:/chmod\(.*0o?777/,d:'A file is made writable by everyone.',a:'Any local user can modify the file.',f:'Use the minimum mode, e.g. 0o600.'}];
+const SW={critical:1,high:.75,medium:.5,low:.25,info:.1},XW={'internet-facing':1,internal:.6,'dev-only':.3},CW={high:1,medium:.8,low:.6},SEV=['critical','high','medium','low','info'];
+const S={files:{...FILES0},fs:[],ran:false,exp:'internet-facing',scans:[],ev:[],bk:[],audit:[],inv:{},sel:new Set(),f:{sev:'',q:''},net:null,eid:1};
+const mask=ln=>R[0].re.test(ln)?ln.replace(/(["'])([^"']{8,})\1/g,(m,q,v)=>q+v.slice(0,4)+'****'+v.slice(-4)+q):ln;
+function scan(){const o=[];let n=1;for(const[p,tx]of Object.entries(S.files)){const x=p.split('.').pop(),lg=x=='py'?'py':x=='js'?'js':'';if(!lg)continue;const ls=tx.split('\n');ls.forEach((ln,i)=>{for(const r of R){if(r.lang!='*'&&r.lang!=lg)continue;if(r.re.test(ln))o.push({id:n++,r,p,l:i+1,st:'open',ev:ls.slice(Math.max(0,i-1),i+2).map(mask).join('\n')})}})}return o}
+const parts=f=>({S:SW[f.r.sev],E:f.r.E,X:XW[S.exp],I:f.r.I,C:CW[f.r.conf]});
+const risk=f=>{const q=parts(f);return Math.round(Math.max(0,Math.min(100,100*(.35*q.S+.25*q.E+.2*q.X+.2*q.I)*q.C)))};
+const pscore=l=>{const rs=l.map(risk).sort((a,b)=>b-a).slice(0,10);if(!rs.length)return 100;let w=0,s=0;rs.forEach((r,i)=>{const k=rs.length-i;w+=k;s+=k*r});return Math.round(100-s/w)};
+const open=()=>S.fs.filter(f=>f.st=='open'||f.st=='confirmed');
+const cy=s=>{let a=3735928559,b=1103547991;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return((a^b)>>>0).toString(16).padStart(8,'0')};
+const aud=m=>{const p=S.audit.length?S.audit[S.audit.length-1].h:'0';S.audit.push({t:new Date().toISOString(),m,h:cy(p+m)})};
+function toast(m){const d=document.createElement('div');d.textContent=m;$('toast').append(d);setTimeout(()=>d.remove(),3500)}
+const $=i=>document.getElementById(i);
+function ev(sev,title,src,demo=1){S.ev.unshift({id:S.eid++,sev,title,src,st:'New',demo,t:new Date().toLocaleTimeString()});toast('New event: '+title)}
+function runScan(){const old=Object.fromEntries(S.fs.map(f=>[f.r.id+f.p+f.l,f.st]));S.fs=scan().map(f=>({...f,st:old[f.r.id+f.p+f.l]||'open'}));S.ran=true;S.scans.push({t:new Date().toLocaleTimeString(),n:S.fs.length,score:pscore(open())});aud('scan completed: '+S.fs.length+' findings');if(S.scans.length==1||true)ev(S.fs.some(f=>f.r.sev=='critical')?'critical':'high',S.fs.length+' findings from source scan','scanner')}
+function gt(){const c={};S.fs.forEach(f=>{const k=f.p+'|'+f.r.id;c[k]=(c[k]||0)+1});let hit=0,tot=0,bad=0;for(const k in GT){tot+=GT[k];hit+=Math.min(GT[k],c[k]||0)}for(const k in c)bad+=Math.max(0,c[k]-(GT[k]||0));return{hit,tot,bad}}
+const pill=s=>`<span class="pill ${s}">${s}</span>`,DB='<span class="demo">DEMO</span>';
+const gauge=(v,l)=>`<svg viewBox="0 0 100 100" width="130" role="img" aria-label="${l} ${v}"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--l)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--b)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${v*2.64} 264" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="var(--t)" font-size="22" font-weight="800">${v}</text></svg>`;
+const NAV=[['dash','Dashboard'],['findings','Findings'],['risk','Risk & What-If'],['deps','Dependencies'],['net','Network'],['events','Events'],['report','Report']];
+const empty=()=>`<div class="card empty"><h2>No scan yet</h2><p>Nothing here is live until a scan runs.</p><button class="btn pri" data-a="scan">Scan demo project</button></div>`;
+const head=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
+function dash(){let h=head('Dashboard','Project: VulnShop-DEMO '+DB+' · exposure: '+S.exp);
+if(!S.ran)return h+`<div class="warn">Only scan code and networks you own or are authorised to test.</div><div class="card"><p>This is a safe, intentionally vulnerable demo project (never executed). Everything is analysed in your browser.</p><button class="btn pri" data-a="demo">Run full demo</button> <button class="btn sec" data-a="scan">Scan only</button></div>`;
+const o=open(),cnt=Object.fromEntries(SEV.map(s=>[s,o.filter(f=>f.r.sev==s).length])),g=gt(),top=[...o].sort((a,b)=>risk(b)-risk(a)).slice(0,5),mx=Math.max(1,...Object.values(cnt));
+const tr=S.scans.map((s,i)=>`${10+i*40},${70-s.score*.6}`).join(' ');
+return h+`<div class="g g3"><div class="card"><h2>Project score</h2>${gauge(pscore(o),'Project score')}<div class="mute">Higher is safer. <a href="#risk">How calculated?</a></div></div>
+<div class="card"><h2>Open findings by severity</h2>${SEV.map(s=>`<a href="#findings?sev=${s}" style="text-decoration:none;color:inherit;display:grid;grid-template-columns:70px 1fr 30px;gap:8px;align-items:center;margin:5px 0">${pill(s)}<span class="bar" style="width:${cnt[s]/mx*100}%;background:var(--${{critical:'cr',high:'hi',medium:'me',low:'lo',info:'in'}[s]})"></span><b>${cnt[s]}</b></a>`).join('')}</div>
+<div class="card"><h2>Score trend (${S.scans.length} scans)</h2><svg viewBox="0 0 ${Math.max(60,S.scans.length*40)} 80" width="100%" height="90"><polyline points="${tr}" fill="none" stroke="var(--c)" stroke-width="2"/></svg><div class="mute">Ground truth: ${g.hit}/${g.tot} planted issues found, ${g.bad} unexpected.</div></div></div>
+<div class="g g2" style="margin-top:14px"><div class="card"><h2>Top risks</h2>${top.map(f=>`<a href="#finding/${f.id}" style="display:flex;gap:8px;justify-content:space-between;padding:6px 0;color:inherit;text-decoration:none">${pill(f.r.sev)}<span style="flex:1">${esc(f.r.t)} <span class="mono mute">${esc(f.p)}:${f.l}</span></span><b>${risk(f)}</b></a>`).join('')||'<span class="mute">No open findings.</span>'}</div>
+<div class="card"><h2>Recent events</h2>${S.ev.slice(0,5).map(e=>`<div style="padding:4px 0">${pill(e.sev)} ${esc(e.title)} ${e.demo?DB:''}</div>`).join('')}</div></div>`}
+function findings(){if(!S.ran)return head('Findings','')+empty();const q=S.f.q.toLowerCase(),l=S.fs.filter(f=>(!S.f.sev||f.r.sev==S.f.sev)&&(!q||(f.r.t+f.p).toLowerCase().includes(q))).sort((a,b)=>risk(b)-risk(a));
+return head('Findings',l.length+' shown · source: nexus-rules '+DB)+`<div class="card"><div class="noprint" style="margin-bottom:10px;display:flex;gap:8px"><select data-c="sev" aria-label="Severity filter"><option value="">All severities</option>${SEV.map(s=>`<option ${S.f.sev==s?'selected':''}>${s}</option>`).join('')}</select><input data-c="q" placeholder="Search…" value="${esc(S.f.q)}" aria-label="Search findings"></div><div class="wrap"><table><tr><th>Severity</th><th>Finding</th><th>Location</th><th>NEXUS risk</th><th>Status</th></tr>${l.map(f=>`<tr class="row" data-a="open" data-id="${f.id}"><td>${pill(f.r.sev)}</td><td>${esc(f.r.t)}<div class="mute mono">${f.r.cwe}</div></td><td class="mono">${esc(f.p)}:${f.l}</td><td><b>${risk(f)}</b></td><td>${f.st}</td></tr>`).join('')||'<tr><td colspan=5 class="mute">No match.</td></tr>'}</table></div></div>`}
+function ai(f){const I={1:'Could lead to code execution or a data breach.',.7:'Could expose or leak data.',.5:'Could allow tampering with files or data.'}[f.r.I];return`<div class="card" style="margin-top:14px"><h2>AI Investigator <span class="demo">Rule-based explanation</span></h2><p class="mute">A local LLM (Ollama) cannot be reached from a hosted page, so a grounded template for rule <code>${f.r.id}</code> is used. No CVEs or new file paths are introduced.</p><dl><dt><b>What happened</b></dt><dd>${esc(f.r.t)} in <code>${esc(f.p)}</code> line ${f.l}. ${f.r.d}</dd><dt><b>Threat type</b></dt><dd>${f.r.cwe}</dd><dt><b>Affected component</b></dt><dd><code>${esc(f.p)}</code></dd><dt><b>Why it matters</b></dt><dd>${I}</dd><dt><b>Attack scenario</b></dt><dd>${f.r.a}</dd><dt><b>Recommended actions</b></dt><dd><ul><li>${f.r.f}</li><li>Re-scan the file and verify the finding is gone.</li></ul></dd><dt><b>Confidence note</b></dt><dd>Pattern match, confidence ${f.r.conf}. Verify manually.</dd></dl></div>`}
+function detail(id){const f=S.fs.find(x=>x.id==id);if(!f)return head('Finding','')+'<div class="card empty">Finding not found. <a href="#findings">Back</a></div>';const q=parts(f),ls=S.files[f.p].split('\n'),js=f.p.endsWith('.js'),nl=f.r.fx?f.r.fx(ls[f.l-1],js):null,can=nl&&nl!==ls[f.l-1],bk=S.bk.length;
+return`<a href="#findings">← Findings</a>`+head(esc(f.r.t),pill(f.r.sev)+' <span class="mono">'+esc(f.p)+':'+f.l+'</span> '+f.r.cwe+' '+DB)+`<div class="g g2"><div><div class="code">${ls.map((t,i)=>`<div class="${i+1==f.l?'hl':''} mono"><b>${i+1}</b>${esc(mask(t))}</div>`).join('')}</div></div><div>
+<div class="card"><h2>NEXUS risk (calculated): <span class="big">${risk(f)}</span></h2><div class="mono">S ${q.S} · E ${q.E} · X ${q.X} · I ${q.I} · C ${q.C}</div><p class="mute">No CVSS is shown: none comes from an external source.</p><label>Status <select data-c="st" data-id="${f.id}">${['open','confirmed','false_positive','fixed'].map(s=>`<option ${f.st==s?'selected':''}>${s}</option>`).join('')}</select></label></div>
+<div class="card" style="margin-top:14px"><h2>Remediation</h2>${can?`<div class="diff mono"><div class="a">- ${esc(mask(ls[f.l-1]))}</div><div class="d">+ ${esc(mask(nl))}</div></div><p class="mute">Checklist: review diff, apply (backup saved), re-scan, confirm tests still pass.${f.r.id=='shell-true'?' Command string is split on spaces — verify quoting.':''}${f.r.id=='mktemp'?' mkstemp returns (fd, path).':''}</p><button class="btn pri" data-a="apply" data-id="${f.id}">Approve &amp; apply</button> `:`<p class="mute">No auto-patch template for this rule. Manual fix: ${f.r.f}</p>`}<button class="btn sec" data-a="rollback" ${bk?'':'disabled'}>Rollback last change</button></div></div></div><div style="margin-top:14px"><button class="btn pri" data-a="inv" data-id="${f.id}">AI Investigate</button></div>${S.inv[f.id]?ai(f):''}`}
+function riskv(){if(!S.ran)return head('Risk & What-If','')+empty();const o=open().sort((a,b)=>risk(b)-risk(a)),b=pscore(o),rest=o.filter(f=>!S.sel.has(f.id)),a=pscore(rest),red=b?Math.round((a-b)/(100-b||1)*100):0;
+return head('Risk & What-If','Priority queue, factor breakdown and fix simulation')+`<div class="card"><label>Exposure (X) <select data-c="exp">${Object.keys(XW).map(x=>`<option ${S.exp==x?'selected':''}>${x}</option>`).join('')}</select></label>
+<details style="margin-top:8px"><summary>How was this calculated?</summary><p class="mono">risk = clamp(100 × (0.35·S + 0.25·E + 0.20·X + 0.20·I) × C, 0, 100)<br>Project score = 100 − weighted mean of the top 10 risks (higher-ranked weigh more).</p></details></div>
+<div class="g g3" style="margin-top:14px"><div class="card"><h2>Before</h2>${gauge(b,'Before')}</div><div class="card"><h2>After selected fixes</h2>${gauge(a,'After')}</div><div class="card"><h2>Improvement</h2><div class="big">${a-b>=0?'+':''}${a-b} pts</div><div class="mute">${S.sel.size} fixes selected</div></div></div>
+<div class="card" style="margin-top:14px"><h2>Select fixes to simulate</h2><div class="wrap"><table><tr><th></th><th>Finding</th><th>Risk</th><th>Factors S/E/X/I/C</th><th>Delta if fixed</th></tr>${o.map(f=>{const p=parts(f),d=pscore(o.filter(x=>x!=f))-b;return`<tr><td><input type="checkbox" data-c="sel" data-id="${f.id}" ${S.sel.has(f.id)?'checked':''} aria-label="Fix ${esc(f.r.t)}"></td><td>${pill(f.r.sev)} ${esc(f.r.t)} <span class="mono mute">${esc(f.p)}:${f.l}</span></td><td><b>${risk(f)}</b><div class="bar" style="width:${risk(f)}%"></div></td><td class="mono">${p.S}/${p.E}/${p.X}/${p.I}/${p.C}</td><td>+${d}</td></tr>`}).join('')}</table></div></div>
+<div class="warn" style="margin-top:14px"><b>Estimate — not a guarantee.</b> Assumptions: selected findings are fully fixed, no new issues appear, exposure as set above. No attacks are executed.</div>`}
+function deps(){const rows=[];(S.files['requirements.txt']||'').split('\n').filter(Boolean).forEach(l=>{const[m,v]=l.split('==');rows.push(['PyPI',m,v])});try{const j=JSON.parse(S.files['package.json']);for(const k in j.dependencies)rows.push(['npm',k,j.dependencies[k]])}catch(e){}
+return head('Dependencies','Inventory parsed from requirements.txt and package.json '+DB)+`<div class="warn">Vulnerability intelligence unavailable — showing inventory only. The OSV.dev lookup needs network access that a hosted page does not have; use the local backend for live advisories. No advisories are invented here.</div><div class="card wrap"><table><tr><th>Ecosystem</th><th>Package</th><th>Pinned version</th><th>Advisories</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td class="mute">not checked</td></tr>`).join('')}</table></div>`}
+function pcap(){const P=[];let t=0;for(let i=0;i<40;i++)P.push({t:t+=.4,s:'10.0.0.20',d:'93.184.216.34',pr:'TCP',dp:443,n:900});for(let p=1;p<=60;p++)P.push({t:t+=.05,s:'10.0.0.66',d:'10.0.0.5',pr:'TCP',dp:p,n:60});for(let i=0;i<12;i++)P.push({t:i*30,s:'10.0.0.31',d:'8.8.8.8',pr:'DNS',dp:53,n:80,q:'c2-beacon.example.test'});for(let i=0;i<6;i++)P.push({t:t+=1,s:'10.0.0.44',d:'10.0.0.9',pr:'Telnet',dp:23,n:120});return P}
+function net(){let h=head('Network Monitor','Synthetic demo capture '+DB+' — live capture and IsolationForest are not available in this hosted page');if(!S.net)return h+`<div class="card empty"><button class="btn pri" data-a="pcap">Analyze demo PCAP</button></div>`;
+const P=S.net.P,pm={};P.forEach(p=>pm[p.pr]=(pm[p.pr]||0)+1);const tk={};P.forEach(p=>tk[p.s]=(tk[p.s]||0)+p.n);
+return h+`<div class="g g2"><div class="card"><h2>Protocol mix (${P.length} packets)</h2>${Object.entries(pm).map(([k,v])=>`<div style="display:grid;grid-template-columns:70px 1fr 40px;gap:8px;align-items:center"><span>${k}</span><span class="bar" style="width:${v/P.length*100}%"></span><b>${v}</b></div>`).join('')}</div><div class="card"><h2>Top talkers (bytes)</h2>${Object.entries(tk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="mono">${k} — ${v}</div>`).join('')}</div></div>
+<div class="card" style="margin-top:14px"><h2>Detections (heuristic)</h2><table><tr><th>Severity</th><th>Detection</th><th>Explanation</th></tr>${S.net.D.map(d=>`<tr><td>${pill(d[0])}</td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join('')}</table></div>`}
+function analyzeNet(){const P=pcap(),D=[],by={};P.forEach(p=>{(by[p.s]=by[p.s]||[]).push(p)});for(const s in by){const l=by[s].filter(p=>p.pr=='TCP'),ports=new Set(l.map(p=>p.dp)),tm=l.map(p=>p.t);if(ports.size>=20&&Math.max(...tm)-Math.min(...tm)<10)D.push(['high','Port scan from '+s,ports.size+' distinct destination ports in '+(Math.max(...tm)-Math.min(...tm)).toFixed(1)+' s.']);const dn=by[s].filter(p=>p.pr=='DNS').map(p=>p.t);if(dn.length>=8){const g=dn.slice(1).map((x,i)=>x-dn[i]),m=g.reduce((a,b)=>a+b)/g.length,sd=Math.sqrt(g.reduce((a,b)=>a+(b-m)**2,0)/g.length);if(sd<m*.1)D.push(['medium','DNS beaconing from '+s,dn.length+' queries to '+by[s][0].q+' every ~'+m.toFixed(0)+' s (regular interval).'])}if(by[s].some(p=>p.pr=='Telnet'))D.push(['medium','Cleartext protocol from '+s,'Telnet traffic present (credentials are never stored).'])}
+S.net={P,D};D.forEach(d=>ev(d[0],d[1],'pcap'))}
+function events(){const l=S.ev;return head('Event Monitor','Events from real scans/analysis runs in this session; all tagged DEMO')+(l.length?`<div class="card wrap"><table><tr><th>Time</th><th>Severity</th><th>Event</th><th>Status</th></tr>${l.map(e=>`<tr><td>${e.t}</td><td>${pill(e.sev)}</td><td>${esc(e.title)} ${DB}</td><td><select data-c="est" data-id="${e.id}" aria-label="Status">${['New','Investigating','Resolved','False Positive'].map(s=>`<option ${e.st==s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`:'<div class="card empty">No events yet.</div>')+`<div class="card" style="margin-top:14px"><h2>Audit log (hash-chained)</h2>${S.audit.map(a=>`<div class="mono">${a.h} ${a.t} ${esc(a.m)}</div>`).join('')||'<span class="mute">Empty.</span>'}<p class="mute">Chain hash is a fast non-cryptographic hash in this build, not SHA-256.</p></div>`}
+function report(){if(!S.ran)return head('Report','')+empty();const o=open(),g=gt(),n=S.net?S.net.D.length:0;
+const sec=[['1. Executive summary',`Project score ${pscore(o)}/100 with ${o.length} open findings.`],['2. Scope','VulnShop-DEMO source files (intentionally vulnerable). Authorised demo only.'],['3. Method','Regex rule engine ('+R.length+' rules) run in-browser; no code executed.'],['4. Scoring','NEXUS risk (calculated) = 100×(0.35S+0.25E+0.20X+0.20I)×C; exposure '+S.exp+'.'],['5. Severity breakdown',SEV.map(s=>s+': '+o.filter(f=>f.r.sev==s).length).join(' · ')],['6. Ground-truth check',`${g.hit}/${g.tot} planted issues detected, ${g.bad} unexpected.`],['7. Top findings','<ul>'+[...o].sort((a,b)=>risk(b)-risk(a)).slice(0,8).map(f=>`<li>${pill(f.r.sev)} ${esc(f.r.t)} — <code>${esc(f.p)}:${f.l}</code> (risk ${risk(f)})</li>`).join('')+'</ul>'],['8. Dependencies','Inventory only; advisory lookup unavailable offline.'],['9. Network',n?n+' heuristic detections on the synthetic demo capture.':'Not analysed.'],['10. Remediation',S.audit.filter(a=>/applied|rolled/.test(a.m)).map(a=>esc(a.m)).join('; ')||'No changes applied.'],['11. Limitations','Pattern matching can miss issues or over-report; no AI model, OSV, Semgrep or live capture in this hosted build.']];
+return head('Security Report',DB+' generated '+new Date().toLocaleString())+`<button class="btn pri noprint" onclick="window.print()">Print / save as PDF</button><div style="margin-top:14px" class="g">${sec.map(s=>`<div class="card"><h2>${s[0]}</h2><div>${s[1]}</div></div>`).join('')}</div>`}
+const V={dash,findings,risk:riskv,deps,net,events,report};
+function render(){const[p,a]=(location.hash.slice(1)||'dash').split('?')[0].split('/');if(p=='findings'&&location.hash.includes('sev='))S.f.sev=location.hash.split('sev=')[1];const k=p=='finding'?'findings':p;$('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==k?'on':''}">${n[1]}${n[0]=='events'&&S.ev.filter(e=>e.st=='New').length?`<span class="pill high">${S.ev.filter(e=>e.st=='New').length}</span>`:''}</a>`).join('');$('v').innerHTML=p=='finding'?detail(a):(V[p]||dash)();scrollTo(0,0)}
+function keep(){const y=scrollY;render();scrollTo(0,y)}
+const go=h=>{if(location.hash=='#'+h)render();else location.hash=h};
+function step(i){const L=['Scan','Open finding','Investigate','What-if','Report'];$('step').style.display=i<0?'none':'flex';$('step').innerHTML=L.map((l,j)=>`<span class="${j==i?'on':''}">${j+1}. ${l}</span>`).join(' → ')}
+function demo(){step(0);S.sel.clear();runScan();render();setTimeout(()=>{step(1);const t=[...open()].sort((a,b)=>risk(b)-risk(a));go('finding/'+t[0].id)},1200);setTimeout(()=>{step(2);S.inv[location.hash.split('/')[1]]=1;render();scrollTo(0,document.body.scrollHeight)},2800);setTimeout(()=>{step(3);[...open()].sort((a,b)=>risk(b)-risk(a)).slice(0,3).forEach(f=>S.sel.add(f.id));go('risk')},4600);setTimeout(()=>{step(4);go('report')},6600);setTimeout(()=>step(-1),8000)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=+t.dataset.id;
+if(a=='scan'){S.sel.clear();runScan();render()}else if(a=='demo')demo();else if(a=='open')go('finding/'+id);else if(a=='inv'){S.inv[id]=1;keep()}else if(a=='pcap'){analyzeNet();render()}
+else if(a=='apply'){const f=S.fs.find(x=>x.id==id),ls=S.files[f.p].split('\n');S.bk.push({p:f.p,tx:S.files[f.p],m:f.r.t});ls[f.l-1]=f.r.fx(ls[f.l-1],f.p.endsWith('.js'));S.files[f.p]=ls.join('\n');aud('applied fix: '+f.r.t+' in '+f.p+':'+f.l);runScan();toast('Fix applied and file re-scanned. Rollback is available.');go('findings')}
+else if(a=='rollback'){const b=S.bk.pop();if(b){S.files[b.p]=b.tx;aud('rolled back: '+b.m+' in '+b.p);runScan();toast('Rolled back — file restored byte-for-byte.');go('findings')}}});
+document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;if(!c)return;if(c=='sev'){S.f.sev=t.value;render()}else if(c=='exp'){S.exp=t.value;render()}else if(c=='sel'){t.checked?S.sel.add(+t.dataset.id):S.sel.delete(+t.dataset.id);keep()}else if(c=='st'){S.fs.find(f=>f.id==t.dataset.id).st=t.value;aud('finding '+t.dataset.id+' set '+t.value);keep()}else if(c=='est'){S.ev.find(x=>x.id==t.dataset.id).st=t.value;keep()}});
+document.addEventListener('input',e=>{if(e.target.dataset.c=='q'){S.f.q=e.target.value;const p=e.target.selectionStart;render();const i=document.querySelector('[data-c=q]');i.focus();i.setSelectionRange(p,p)}});
+addEventListener('hashchange',render);render();
+</script></body></html>

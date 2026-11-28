@@ -1,0 +1,3 @@
+function $(id){return document.getElementById(id)}
+chrome.storage.local.get(['token','apiUrl'],s=>{$('token').value=s.token||'';$('api').value=s.apiUrl||'http://127.0.0.1:8000'});
+$('save').onclick=()=>{const token=$('token').value.trim();const apiUrl=$('api').value.trim().replace(/\/$/,'');if(token.length<20){$('message').textContent='Pairing token looks too short.';return}let parsed;try{parsed=new URL(apiUrl)}catch{}if(!parsed||!['http:','https:'].includes(parsed.protocol)||!parsed.hostname){$('message').textContent='Enter a valid http:// or https:// backend URL.';return}chrome.storage.local.set({token,apiUrl,enabled:true},()=>$('message').textContent='Backend URL and pairing token saved locally.')};

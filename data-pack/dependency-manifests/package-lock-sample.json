@@ -1,0 +1,19 @@
+{
+  "name": "nexus-training-app",
+  "lockfileVersion": 3,
+  "packages": {
+    "": {
+      "name": "nexus-training-app",
+      "version": "1.0.0"
+    },
+    "node_modules/react": {
+      "version": "18.2.0"
+    },
+    "node_modules/axios": {
+      "version": "1.6.0"
+    },
+    "node_modules/vite": {
+      "version": "5.0.0"
+    }
+  }
+}

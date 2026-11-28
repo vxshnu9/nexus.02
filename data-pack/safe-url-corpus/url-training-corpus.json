@@ -1,0 +1,427 @@
+{
+  "title": "NEXUS synthetic URL pattern corpus",
+  "version": "1.0",
+  "notice": "All domains use the reserved .example namespace. This is educational test data, not live threat intelligence or ground truth.",
+  "records": [
+    {
+      "id": "NEXUS-URL-001",
+      "url": "https://docs-1.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-002",
+      "url": "https://xn--lookalike-2.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-003",
+      "url": "http://portal-3.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-004",
+      "url": "https://docs-4.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-005",
+      "url": "https://xn--lookalike-5.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-006",
+      "url": "http://portal-6.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-007",
+      "url": "https://docs-7.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-008",
+      "url": "https://xn--lookalike-8.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-009",
+      "url": "http://portal-9.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-010",
+      "url": "https://docs-10.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-011",
+      "url": "https://xn--lookalike-11.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-012",
+      "url": "http://portal-12.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-013",
+      "url": "https://docs-13.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-014",
+      "url": "https://xn--lookalike-14.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-015",
+      "url": "http://portal-15.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-016",
+      "url": "https://docs-16.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-017",
+      "url": "https://xn--lookalike-17.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-018",
+      "url": "http://portal-18.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-019",
+      "url": "https://docs-19.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-020",
+      "url": "https://xn--lookalike-20.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-021",
+      "url": "http://portal-21.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-022",
+      "url": "https://docs-22.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-023",
+      "url": "https://xn--lookalike-23.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-024",
+      "url": "http://portal-24.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-025",
+      "url": "https://docs-25.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-026",
+      "url": "https://xn--lookalike-26.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-027",
+      "url": "http://portal-27.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-028",
+      "url": "https://docs-28.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-029",
+      "url": "https://xn--lookalike-29.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-030",
+      "url": "http://portal-30.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-031",
+      "url": "https://docs-31.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-032",
+      "url": "https://xn--lookalike-32.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-033",
+      "url": "http://portal-33.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-034",
+      "url": "https://docs-34.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-035",
+      "url": "https://xn--lookalike-35.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-036",
+      "url": "http://portal-36.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-037",
+      "url": "https://docs-37.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-038",
+      "url": "https://xn--lookalike-38.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-039",
+      "url": "http://portal-39.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-040",
+      "url": "https://docs-40.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-041",
+      "url": "https://xn--lookalike-41.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-042",
+      "url": "http://portal-42.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-043",
+      "url": "https://docs-43.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-044",
+      "url": "https://xn--lookalike-44.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-045",
+      "url": "http://portal-45.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-046",
+      "url": "https://docs-46.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-047",
+      "url": "https://xn--lookalike-47.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-048",
+      "url": "http://portal-48.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-049",
+      "url": "https://docs-49.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-050",
+      "url": "https://xn--lookalike-50.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-051",
+      "url": "http://portal-51.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-052",
+      "url": "https://docs-52.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-053",
+      "url": "https://xn--lookalike-53.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-054",
+      "url": "http://portal-54.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-055",
+      "url": "https://docs-55.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-056",
+      "url": "https://xn--lookalike-56.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-057",
+      "url": "http://portal-57.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-058",
+      "url": "https://docs-58.example/reference/index.html",
+      "expected_review_label": "ordinary-pattern",
+      "rationale": "Synthetic HTTPS documentation-style URL; not a reputation verdict.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-059",
+      "url": "https://xn--lookalike-59.example/secure/update",
+      "expected_review_label": "review-pattern",
+      "rationale": "Synthetic punycode-like hostname pattern; inspect carefully.",
+      "domain_reserved_for_examples": true
+    },
+    {
+      "id": "NEXUS-URL-060",
+      "url": "http://portal-60.example/login?account=verify",
+      "expected_review_label": "suspicious-pattern",
+      "rationale": "HTTP plus credential-themed path/query; heuristic training example.",
+      "domain_reserved_for_examples": true
+    }
+  ]
+}

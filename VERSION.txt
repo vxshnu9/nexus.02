@@ -1,0 +1,1 @@
+3.2.0 — Aegis Core 3D UI (based on 3.1.9 themes build; backend unchanged)

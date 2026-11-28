@@ -1,0 +1,11 @@
+const DEFAULT_API='http://127.0.0.1:8000';
+async function settings(){const s=await chrome.storage.local.get(['token','enabled','apiUrl']);return {...s,apiUrl:(s.apiUrl||DEFAULT_API).replace(/\/$/,'')};}
+async function analyze(url){const s=await settings();if(s.enabled===false||!s.token)return null;try{const r=await fetch(s.apiUrl+'/api/browser/scan',{method:'POST',headers:{'Content-Type':'application/json','X-NEXUS-Token':s.token},body:JSON.stringify({url,source:'extension'})});if(!r.ok)throw new Error('API '+r.status);const data=await r.json();if(data.risk_score>=50)chrome.notifications.create('nexus-'+Date.now(),{type:'basic',iconUrl:'icon128.png',title:'NEXUS security warning',message:`${data.risk_category} heuristic risk for ${data.hostname} (${data.risk_score}/100)`});return data;}catch(e){console.warn('NEXUS backend unavailable:',e.message);return null;}}
+chrome.webNavigation.onCommitted.addListener(d=>{if(d.frameId===0&&/^https?:/.test(d.url))analyze(d.url);});
+chrome.runtime.onMessage.addListener((msg,sender,sendResponse)=>{if(msg?.type==='NEXUS_ANALYZE'){analyze(msg.url).then(sendResponse);return true;}if(msg?.type==='NEXUS_FEEDBACK'){settings().then(async s=>{try{await fetch(s.apiUrl+'/api/feedback',{method:'POST',headers:{'Content-Type':'application/json','X-NEXUS-Token':s.token},body:JSON.stringify({verdict:'false_positive',note:String(msg.url||'').slice(0,400)})});sendResponse({saved:true});}catch{sendResponse({saved:false});}});return true;}if(msg?.type==='NEXUS_STATUS'){settings().then(async s=>{let health=false;try{const r=await fetch(s.apiUrl+'/api/health');health=r.ok;}catch{}sendResponse({enabled:s.enabled!==false,configured:!!s.token,backend:health});});return true;}});
+chrome.runtime.onInstalled.addListener(()=>chrome.storage.local.set({enabled:true}));
+// A small heartbeat is sent when the service worker wakes; this is not a page-content upload.
+async function heartbeat(){const s=await settings();if(!s.token)return;try{await fetch(s.apiUrl+'/api/browser/heartbeat?browser=chrome-or-edge',{method:'POST',headers:{'X-NEXUS-Token':s.token}});}catch{}}
+heartbeat();
+chrome.alarms.create('nexus-heartbeat',{periodInMinutes:1});
+chrome.alarms.onAlarm.addListener(alarm=>{if(alarm.name==='nexus-heartbeat')heartbeat();});

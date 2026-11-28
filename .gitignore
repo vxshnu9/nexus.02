@@ -1,0 +1,11 @@
+node_modules/
+frontend/dist/
+backend/.venv/
+backend/__pycache__/
+backend/app/__pycache__/
+.pytest_cache/
+*.pyc
+backend/.nexus_token
+database/*.sqlite3
+reports/*
+!reports/.gitkeep
